@@ -9,7 +9,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #F5E1C8;
     --foreground: #ededed;
   }
 }
@@ -24,4 +24,136 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
+}
+
+.slideshow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: scale(1.1) translateX(-1rem) rotate(-5deg);
+  transition: all 0.5s ease-in-out;
+}
+
+.slideshow .active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1) translateX(0) rotate(0);
+}
+
+.nav-link{
+  @apply inline-block text-base text-[#5C3B2E] font-medium text-[1.2rem] transition-all duration-[0.50s] ease-[ease] mx-6 my-0 after:content-[''] after:block after:border-b-[#215C3D] after:transition-all after:duration-[0.50s] after:ease-[ease] after:pb-[0.2rem] after:border-b-[0.1rem] after:border-solid after:scale-x-0 hover:after:transition-all hover:after:duration-[0.50s] hover:after:ease-[ease] hover:after:scale-x-50 hover:text-[#215C3D] hover:transition-all hover:duration-[0.50s] hover:ease-[ease];
+}
+.active {
+  @apply text-[#215C3D] after:block after:border-b-[#215C3D] after:pb-[0.2rem] after:border-b-[0.1rem] after:border-solid after:scale-x-50;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes showFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes showFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes showFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes showFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+
+.animate-show-from-left {
+  animation: showFromLeft linear;
+  animation-duration: .75s;
+}
+
+.animate-show-from-right {
+  animation: showFromRight linear;
+  animation-duration: .75s;
+}
+
+.animate-show-from-bottom {
+  animation: showFromBottom linear;
+  animation-duration: .75s;
+}
+
+.animate-show-from-top {
+  animation: showFromTop linear;
+  animation-duration: .75s;
+}
+
+.animate-show-fade-in {
+  animation: fadeIn linear;
+  animation-duration: .75s;
+}
+
+.animate-exit-fade-out {
+  animation: fadeOut linear;
+  animation-duration: .75s;
 }
